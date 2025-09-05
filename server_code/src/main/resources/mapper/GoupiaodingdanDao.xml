@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.GoupiaodingdanDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.GoupiaodingdanEntity" id="goupiaodingdanMap">
+        <result property="dingdanbianhao" column="dingdanbianhao"/>
+        <result property="facheshijian" column="facheshijian"/>
+        <result property="shifadi" column="shifadi"/>
+        <result property="shifachezhan" column="shifachezhan"/>
+        <result property="mudedi" column="mudedi"/>
+        <result property="mudechezhan" column="mudechezhan"/>
+        <result property="chepiaoleixing" column="chepiaoleixing"/>
+        <result property="zuoweileixing" column="zuoweileixing"/>
+        <result property="chepiaojiage" column="chepiaojiage"/>
+        <result property="shuliang" column="shuliang"/>
+        <result property="zhifujine" column="zhifujine"/>
+        <result property="qichechepaihao" column="qichechepaihao"/>
+        <result property="sijixingming" column="sijixingming"/>
+        <result property="lianxifangshi" column="lianxifangshi"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="dianhuahaoma" column="dianhuahaoma"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.GoupiaodingdanView" >
+
+		SELECT  goupiaodingdan.* FROM goupiaodingdan  goupiaodingdan 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.GoupiaodingdanView" >
+		SELECT * FROM goupiaodingdan  goupiaodingdan <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>

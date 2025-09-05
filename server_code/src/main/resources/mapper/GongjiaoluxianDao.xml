@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.GongjiaoluxianDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.GongjiaoluxianEntity" id="gongjiaoluxianMap">
+        <result property="luxianmingcheng" column="luxianmingcheng"/>
+        <result property="fengmian" column="fengmian"/>
+        <result property="qidianzhan" column="qidianzhan"/>
+        <result property="tujingzhandian" column="tujingzhandian"/>
+        <result property="zhongdianzhan" column="zhongdianzhan"/>
+        <result property="shifashijian" column="shifashijian"/>
+        <result property="mobanshijian" column="mobanshijian"/>
+        <result property="yunyingshijian" column="yunyingshijian"/>
+        <result property="luxianxiangqing" column="luxianxiangqing"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.GongjiaoluxianView" >
+
+		SELECT  gongjiaoluxian.* FROM gongjiaoluxian  gongjiaoluxian 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.GongjiaoluxianView" >
+		SELECT * FROM gongjiaoluxian  gongjiaoluxian <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+
+
+</mapper>
